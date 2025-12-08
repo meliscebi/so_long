@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   so_long.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mcebi <mcebi@student.42.fr>                +#+  +:+       +#+        */
+/*   By: melis <melis@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/02 21:28:51 by mcebi             #+#    #+#             */
-/*   Updated: 2025/12/03 00:08:57 by mcebi            ###   ########.fr       */
+/*   Updated: 2025/12/08 04:13:53 by melis            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,4 +49,7 @@ typedef struct s_game
 	int		moves;
 }			t_game;
 
+int validate_map(t_map *map);
+char	**read_map(const char *path, int *out_row);
+void    set_positions(t_map *map);
 #endif
