@@ -3,24 +3,27 @@
 /*                                                        :::      ::::::::   */
 /*   so_long.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: melis <melis@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mcebi <mcebi@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/02 21:28:51 by mcebi             #+#    #+#             */
-/*   Updated: 2025/12/08 04:13:53 by melis            ###   ########.fr       */
+/*   Updated: 2025/12/10 03:49:17 by mcebi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef SO_LONG_H
 # define SO_LONG_H
 
-# include "../ft_printf/ft_printf.h"
-# include "../get_next_line/get_next_line.h"
 # include "../libft/libft.h"
+# include "../ft_printf/ft_printf.h"
 # include "../minilibx-linux/mlx.h"
 # include <fcntl.h>
 # include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
+
+# define TILE_SIZE 64
+
+char	*get_next_line(int fd);
 
 // Haritam bu
 typedef struct s_map
@@ -49,7 +52,10 @@ typedef struct s_game
 	int		moves;
 }			t_game;
 
-int validate_map(t_map *map);
+int		validate_map(t_map *map);
 char	**read_map(const char *path, int *out_row);
-void    set_positions(t_map *map);
+void	set_positions(t_map *map);
+int		validate_path(t_map *map);
+int		init_game(t_game *game);
+
 #endif

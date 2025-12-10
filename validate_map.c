@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   validate_map.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: melis <melis@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mcebi <mcebi@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/12/08 02:28:09 by melis             #+#    #+#             */
-/*   Updated: 2025/12/08 04:09:05 by melis            ###   ########.fr       */
+/*   Created: 2025/12/09 22:37:44 by mcebi             #+#    #+#             */
+/*   Updated: 2025/12/10 03:37:51 by mcebi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 static int is_rectangle(t_map *map)
 {
     int i;
-    int first_len;
+    size_t first_len;
 
     if (!map->grid || !map->grid[0])
         return (0);
@@ -27,7 +27,7 @@ static int is_rectangle(t_map *map)
             return (0);
         i++;
     }
-    map->width = first_len;
+    map->width = (int)first_len;
     return (1);
 }
 static int check_walls(t_map *map)

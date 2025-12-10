@@ -3,20 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   validate_path.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: melis <melis@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mcebi <mcebi@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/12/09 00:44:00 by melis             #+#    #+#             */
-/*   Updated: 2025/12/09 00:47:31 by melis            ###   ########.fr       */
+/*   Created: 2025/12/09 23:00:07 by mcebi             #+#    #+#             */
+/*   Updated: 2025/12/10 03:37:58 by mcebi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include	"so_long.h"
 
-void	flo
-
 int	validate_path(t_map *map)
 {
-	char	**grid_copy;
-	int		c_count;
-	int		e_
+	//flood fill yazıcam ama çok sıkıcı sonra yazıcam bunu
+	(void)map;
+	return (1);
 }

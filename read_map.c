@@ -3,25 +3,25 @@
 /*                                                        :::      ::::::::   */
 /*   read_map.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: melis <melis@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mcebi <mcebi@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 00:14:38 by mcebi             #+#    #+#             */
-/*   Updated: 2025/12/08 00:48:34 by melis            ###   ########.fr       */
+/*   Updated: 2025/12/10 03:37:47 by mcebi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
-static int	is_ber_true(char *path)
+static int	is_ber_true(const char *path)
 {
 	int len;
 
 	if (!path)
 		return (0);
-	len = ft_strlen(path);
+	len = ft_strlen((char *)path);
 	if (len < 5)
 		return (0);
-	return (ft_strcmp(path + len - 4, ".ber", 4));
+	return (!ft_strncmp((char *)path + len - 4, ".ber", 4));
 }
 
 static int find_row_count(const char *path)
@@ -88,4 +88,5 @@ char	**read_map(const char *path, int *out_row)
 		*out_row = row_count;
 	return(grid);
 }
+
  
