@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   so_long.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mcebi <mcebi@student.42.fr>                +#+  +:+       +#+        */
+/*   By: melis <melis@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/02 21:28:51 by mcebi             #+#    #+#             */
-/*   Updated: 2025/12/10 03:49:17 by mcebi            ###   ########.fr       */
+/*   Updated: 2025/12/13 05:17:40 by melis            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 # include "../libft/libft.h"
 # include "../ft_printf/ft_printf.h"
-# include "../minilibx-linux/mlx.h"
+# include "minilibx_opengl_20191021/mlx.h"
 # include <fcntl.h>
 # include <stdio.h>
 # include <stdlib.h>
@@ -25,7 +25,13 @@
 
 char	*get_next_line(int fd);
 
-// Haritam bu
+
+# define KEY_W 13
+# define KEY_A 0
+# define KEY_S 1
+# define KEY_D 2
+# define KEY_ESC 53
+
 typedef struct s_map
 {
 	char	**grid;
@@ -35,7 +41,7 @@ typedef struct s_map
 	int		player_y;
 	int		exit_x;
 	int		exit_y;
-	int		collectibles; //toplam kaç tane collectibles var 
+	int		collectibles;
 }			t_map;
 
 typedef struct s_game
@@ -45,17 +51,28 @@ typedef struct s_game
 	t_map	*map;
 	void	*img_wall;
 	void	*img_floor;
-	void	*img_player;
+	void	*img_player_idle;
+	void	*img_player_up;
+	void	*img_player_down;
+	void	*img_player_left;
+	void	*img_player_right;
 	void	*img_collect;
-	void	*img_exit;
-	int		collected; //kaç tane toplandı falan
+	void	*img_exit_open;
+	void	*img_exit_closed;
+	int		collected;
 	int		moves;
+	int		player_dir;
 }			t_game;
 
-int		validate_map(t_map *map);
 char	**read_map(const char *path, int *out_row);
-void	set_positions(t_map *map);
+int 	load_textures(t_game *game);
+int		validate_map(t_map *map);
 int		validate_path(t_map *map);
 int		init_game(t_game *game);
+int 	handle_key(int keycode, t_game *game);
+int 	draw_map(t_game *game);
+void	set_positions(t_map *map);
+void	cleanup_game(t_game *game);
+void	free_map(t_map *map);
 
 #endif
