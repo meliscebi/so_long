@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   handle_key.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: melis <melis@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mcebi <mcebi@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/10 04:21:50 by mcebi             #+#    #+#             */
-/*   Updated: 2025/12/13 04:13:29 by melis            ###   ########.fr       */
+/*   Updated: 2025/12/15 16:05:40 by mcebi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,6 +71,11 @@ static int	set_target_and_dir(int keycode, t_game *game, int *tx, int *ty)
 
 int	handle_key(int keycode, t_game *game)
 {
+	if (keycode == KEY_ESC)
+	{
+		cleanup_game(game);
+		exit(0);
+	}
 	int	target_x;
 	int	target_y;
 

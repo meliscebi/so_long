@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   clean_and_free.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: melis <melis@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mcebi <mcebi@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 06:56:19 by melis             #+#    #+#             */
-/*   Updated: 2025/12/13 04:38:52 by melis            ###   ########.fr       */
+/*   Updated: 2025/12/15 16:30:57 by mcebi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,9 +39,15 @@ static void	destroy_images(t_game *g)
 static void	destroy_window_and_map(t_game *g)
 {
 	if (g->win)
+	{
 		mlx_destroy_window(g->mlx, g->win);
+		g->win = NULL;
+	}
 	if (g->map)
+	{
 		free_map(g->map);
+		g->map = NULL;
+	}
 }
 
 void	cleanup_game(t_game *game)
@@ -50,6 +56,11 @@ void	cleanup_game(t_game *game)
 		return ;
 	destroy_images(game);
 	destroy_window_and_map(game);
+	if (game->mlx)
+	{
+		mlx_destroy_display(game->mlx);
+		free(game->mlx);
+	}
 }
 
 void	free_map(t_map *map)
