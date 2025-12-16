@@ -6,7 +6,7 @@
 /*   By: mcebi <mcebi@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/02 21:28:51 by mcebi             #+#    #+#             */
-/*   Updated: 2025/12/16 20:05:34 by mcebi            ###   ########.fr       */
+/*   Updated: 2025/12/16 21:28:03 by mcebi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,5 +73,7 @@ int			draw_map(t_game *game);
 void		set_positions(t_map *map);
 void		cleanup_game(t_game *game);
 void		free_map(t_map *map);
+void		cleanup_map_images(t_game *g);
+void		cleanup_player_images(t_game *g);
 
 #endif

@@ -6,37 +6,11 @@
 /*   By: mcebi <mcebi@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 07:53:33 by melis             #+#    #+#             */
-/*   Updated: 2025/12/16 16:39:28 by mcebi            ###   ########.fr       */
+/*   Updated: 2025/12/16 21:31:01 by mcebi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
-
-static void	cleanup_loaded_images(t_game *g)
-{
-	if (!g || !g->mlx)
-		return ;
-	if (g->img_wall)
-		mlx_destroy_image(g->mlx, g->img_wall);
-	if (g->img_floor)
-		mlx_destroy_image(g->mlx, g->img_floor);
-	if (g->img_player_idle)
-		mlx_destroy_image(g->mlx, g->img_player_idle);
-	if (g->img_player_up)
-		mlx_destroy_image(g->mlx, g->img_player_up);
-	if (g->img_player_down)
-		mlx_destroy_image(g->mlx, g->img_player_down);
-	if (g->img_player_left)
-		mlx_destroy_image(g->mlx, g->img_player_left);
-	if (g->img_player_right)
-		mlx_destroy_image(g->mlx, g->img_player_right);
-	if (g->img_collect)
-		mlx_destroy_image(g->mlx, g->img_collect);
-	if (g->img_exit_closed)
-		mlx_destroy_image(g->mlx, g->img_exit_closed);
-	if (g->img_exit_open)
-		mlx_destroy_image(g->mlx, g->img_exit_open);
-}
 
 static void	load_player_textures(t_game *game)
 {
@@ -79,10 +53,17 @@ static int	check_textures(t_game *game)
 		|| !game->img_player_left || !game->img_player_right
 		|| !game->img_collect || !game->img_exit_closed || !game->img_exit_open)
 	{
-		cleanup_loaded_images(game);
 		return (0);
 	}
 	return (1);
+}
+
+static void	cleanup_loaded_images(t_game *g)
+{
+	if (!g || !g->mlx)
+		return ;
+	cleanup_map_images(g);
+	cleanup_player_images(g);
 }
 
 int	load_textures(t_game *game)

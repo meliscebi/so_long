@@ -26,10 +26,11 @@ SRCS = \
     validate_path.c \
     map_utils.c \
     init_game.c \
+	cleanup_loaded_img.c\
     load_textures.c \
     handle_key.c \
     draw_map.c \
-    clean.c \
+    clean_game.c \
     free_map.c \
     $(GNL_SRCS)
 
