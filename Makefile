@@ -1,49 +1,67 @@
-CC = gcc
-NAME = so_long
-CFLAGS = -Wall -Wextra -Werror
-LFLAGS = -fno-pie -no-pie
+NAME	= so_long
+CC		= cc
+CFLAGS	= -Wall -Wextra -Werror
 
-SRCS = main.c read_map.c validate_map.c validate_path.c map_utils.c init_game.c cleanup.c draw.c
-GNL_SRCS = get_next_line/get_next_line.c get_next_line/get_next_line_utils.c
-OBJS = $(SRCS:.c=.o)
-GNL_OBJS = $(GNL_SRCS:.c=.o)
+MLX_DIR     = ./minilibx-linux
+LIBFT_DIR   = ./libft
+PRINTF_DIR  = ./ft_printf
+GNL_DIR     = ./get_next_line
 
-INCLUDES = -I./libft -I./get_next_line -I./ft_printf -I./minilibx-linux
-LIBFT_DIR = ./libft
-LIBFT_A = $(LIBFT_DIR)/libft.a
-FTF_DIR = ./ft_printf
-FTF_A = $(FTF_DIR)/libftprintf.a
-MLX_DIR = ./minilibx-linux
-MLX_FLAGS = -L$(MLX_DIR) -lmlx -lX11 -lXext -lm
+LIBFT       = $(LIBFT_DIR)/libft.a
+PRINTF      = $(PRINTF_DIR)/libftprintf.a
+MLX         = $(MLX_DIR)/libmlx.a
+
+MLX_FLAGS   = -L$(MLX_DIR) -lmlx -L/usr/lib -lXext -lX11 -lm -lz
+MLX_GIT     = https://github.com/42Paris/minilibx-linux.git
+
+GNL_SRCS    = $(GNL_DIR)/get_next_line.c $(GNL_DIR)/get_next_line_utils.c
+
+SRCS = \
+    main.c \
+    read_map.c \
+    validate_map.c \
+    validate_path.c \
+    map_utils.c \
+    init_game.c \
+    load_textures.c \
+    handle_key.c \
+    draw_map.c \
+    clean.c \
+    free_map.c \
+    $(GNL_SRCS)
+
+OBJS	= $(SRCS:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(LIBFT_A) $(FTF_A) $(OBJS) $(GNL_OBJS)
-	$(CC) $(CFLAGS) $(LFLAGS) $(INCLUDES) -o $(NAME) $(OBJS) $(GNL_OBJS) $(LIBFT_A) $(FTF_A) $(MLX_FLAGS)
+$(NAME): $(MLX_DIR) $(OBJS) $(LIBFT) $(PRINTF) $(MLX)
+	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) $(PRINTF) $(MLX_FLAGS) -o $(NAME)
 
-$(LIBFT_A):
-	$(MAKE) -C $(LIBFT_DIR)
+$(LIBFT):
+		make -C $(LIBFT_DIR)
 
-$(FTF_A):
-	$(MAKE) -C $(FTF_DIR)
+$(PRINTF):
+	make -C $(PRINTF_DIR)
 
-$(LIBFT_A):
-	$(MAKE) -C $(LIBFT_DIR)
+$(MLX_DIR):
+	@echo "📦 Cloning MinilibX..."
+	git clone $(MLX_GIT) $(MLX_DIR)
 
-$(FTF_A):
-	$(MAKE) -C $(FTF_DIR)
+$(MLX): | $(MLX_DIR)
+	make -C $(MLX_DIR)
 
-%.o: %.c so_long.h
-	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+%.o: %.c
+	$(CC) $(CFLAGS) -I./ -I$(GNL_DIR) -I$(LIBFT_DIR) -I$(PRINTF_DIR) -I$(MLX_DIR) -c $< -o $@
 
 clean:
-	-$(MAKE) -C $(LIBFT_DIR) clean
-	-$(MAKE) -C $(FTF_DIR) clean
-	rm -f $(OBJS) $(GNL_OBJS)
+	make clean -C $(LIBFT_DIR)
+	make clean -C $(PRINTF_DIR)
+	@if [ -d $(MLX_DIR) ]; then make clean -C $(MLX_DIR); fi
+	rm -f $(OBJS)
 
 fclean: clean
-	-$(MAKE) -C $(LIBFT_DIR) fclean
-	-$(MAKE) -C $(FTF_DIR) fclean
+	make fclean -C $(LIBFT_DIR)
+	make fclean -C $(PRINTF_DIR)
 	rm -f $(NAME)
 
 re: fclean all

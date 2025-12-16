@@ -6,11 +6,36 @@
 /*   By: mcebi <mcebi@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/10 03:08:30 by mcebi             #+#    #+#             */
-/*   Updated: 2025/12/15 17:42:17 by mcebi            ###   ########.fr       */
+/*   Updated: 2025/12/16 16:50:42 by mcebi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include	"so_long.h"
+#include "so_long.h"
+
+static void	*init_and_check_screen(int map_w, int map_h, int size)
+{
+	void	*mlx;
+	int		max_w;
+	int		max_h;
+	int		win_w;
+	int		win_h;
+
+	mlx = mlx_init();
+	if (!mlx)
+		return (NULL);
+	mlx_get_screen_size(mlx, &max_w, &max_h);
+	win_w = map_w * size;
+	win_h = map_h * size;
+	if (win_w > max_w || win_h > max_h)
+	{
+		ft_printf("Error: window (%d x %d) exceeds screen (%d x %d)\n", win_w,
+			win_h, max_w, max_h);
+		mlx_destroy_display(mlx);
+		free(mlx);
+		return (NULL);
+	}
+	return (mlx);
+}
 
 int	init_game(t_game *game)
 {
@@ -19,7 +44,8 @@ int	init_game(t_game *game)
 
 	win_width = game->map->width * TILE_SIZE;
 	win_height = game->map->height * TILE_SIZE;
-	game->mlx = mlx_init();
+	game->mlx = init_and_check_screen(game->map->width, game->map->height,
+			TILE_SIZE);
 	if (!game->mlx)
 		return (ft_printf("Error: MLX initialization failed.\n"), 0);
 	game->win = mlx_new_window(game->mlx, win_width, win_height, "so_long");

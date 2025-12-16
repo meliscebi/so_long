@@ -6,7 +6,7 @@
 /*   By: mcebi <mcebi@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/10 04:21:50 by mcebi             #+#    #+#             */
-/*   Updated: 2025/12/15 16:05:40 by mcebi            ###   ########.fr       */
+/*   Updated: 2025/12/16 16:27:28 by mcebi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@ void	move_player(t_game *game, int target_x, int target_y)
 	char	cell;
 
 	cell = game->map->grid[target_y][target_x];
-
 	if (cell == 'C')
 	{
 		game->map->grid[target_y][target_x] = '0';
@@ -71,14 +70,14 @@ static int	set_target_and_dir(int keycode, t_game *game, int *tx, int *ty)
 
 int	handle_key(int keycode, t_game *game)
 {
+	int	target_x;
+	int	target_y;
+
 	if (keycode == KEY_ESC)
 	{
 		cleanup_game(game);
 		exit(0);
 	}
-	int	target_x;
-	int	target_y;
-
 	if (!set_target_and_dir(keycode, game, &target_x, &target_y))
 		return (0);
 	if (target_x == game->map->player_x && target_y == game->map->player_y)

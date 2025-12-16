@@ -6,7 +6,7 @@
 /*   By: mcebi <mcebi@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 07:51:45 by melis             #+#    #+#             */
-/*   Updated: 2025/12/15 14:46:27 by mcebi            ###   ########.fr       */
+/*   Updated: 2025/12/16 16:26:43 by mcebi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,23 +18,23 @@ static void	put_image_to_window(t_game *game, int x, int y)
 
 	cell = game->map->grid[y][x];
 	if (cell == '1')
-		mlx_put_image_to_window(game->mlx, game->win,
-			game->img_wall, x * TILE_SIZE, y * TILE_SIZE);
+		mlx_put_image_to_window(game->mlx, game->win, game->img_wall, x
+			* TILE_SIZE, y * TILE_SIZE);
 	else if (cell == 'C')
-		mlx_put_image_to_window(game->mlx, game->win, game->img_collect,
-			x * TILE_SIZE, y * TILE_SIZE);
+		mlx_put_image_to_window(game->mlx, game->win, game->img_collect, x
+			* TILE_SIZE, y * TILE_SIZE);
 	else if (cell == 'E')
 	{
 		if (game->collected == game->map->collectibles)
-			mlx_put_image_to_window(game->mlx, game->win, game->img_exit_open,
-				x * TILE_SIZE, y * TILE_SIZE);
+			mlx_put_image_to_window(game->mlx, game->win, game->img_exit_open, x
+				* TILE_SIZE, y * TILE_SIZE);
 		else
 			mlx_put_image_to_window(game->mlx, game->win, game->img_exit_closed,
 				x * TILE_SIZE, y * TILE_SIZE);
 	}
 	else
-		mlx_put_image_to_window(game->mlx, game->win,
-			game->img_floor, x * TILE_SIZE, y * TILE_SIZE);
+		mlx_put_image_to_window(game->mlx, game->win, game->img_floor, x
+			* TILE_SIZE, y * TILE_SIZE);
 }
 
 static void	draw_tiles(t_game *game)
@@ -54,6 +54,7 @@ static void	draw_tiles(t_game *game)
 		y++;
 	}
 }
+
 static void	draw_player(t_game *game)
 {
 	void	*p;
@@ -67,10 +68,10 @@ static void	draw_player(t_game *game)
 		p = game->img_player_left;
 	else if (game->player_dir == 4)
 		p = game->img_player_right;
-	mlx_put_image_to_window(game->mlx, game->win, p, 
-		game->map->player_x * TILE_SIZE,
-		game->map->player_y * TILE_SIZE);
+	mlx_put_image_to_window(game->mlx, game->win, p, game->map->player_x
+		* TILE_SIZE, game->map->player_y * TILE_SIZE);
 }
+
 int	draw_map(t_game *game)
 {
 	draw_tiles(game);
