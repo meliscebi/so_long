@@ -11,10 +11,13 @@ LIBFT       = $(LIBFT_DIR)/libft.a
 PRINTF      = $(PRINTF_DIR)/libftprintf.a
 MLX         = $(MLX_DIR)/libmlx.a
 
+INCLUDES = -Ilibft -Ift_printf -Iget_next_line -Iminilibx-linux
 MLX_FLAGS   = -L$(MLX_DIR) -lmlx -L/usr/lib -lXext -lX11 -lm -lz
 MLX_GIT     = https://github.com/42Paris/minilibx-linux.git
 
-GNL_SRCS    = $(GNL_DIR)/get_next_line.c $(GNL_DIR)/get_next_line_utils.c
+GNL_SRCS    = \
+	$(GNL_DIR)/get_next_line.c \
+	$(GNL_DIR)/get_next_line_utils.c
 
 SRCS = \
     main.c \
@@ -41,17 +44,22 @@ $(LIBFT):
 		make -C $(LIBFT_DIR)
 
 $(PRINTF):
-	make -C $(PRINTF_DIR)
+		make -C $(PRINTF_DIR)
 
 $(MLX_DIR):
-	@echo "📦 Cloning MinilibX..."
-	git clone $(MLX_GIT) $(MLX_DIR)
-
+	@if [ ! -d "$(MLX_DIR)" ]; then \
+		echo "📦 MinilibX bulunamadı, indiriliyor..."; \
+		git clone --depth 1 $(MLX_GIT) $(MLX_DIR); \
+		rm -rf $(MLX_DIR)/.git; \
+		echo "✅ MinilibX indirildi ve hazır!"; \
+	else \
+		echo "✅ MinilibX klasörü zaten mevcut, indirme atlanıyor."; \
+	fi
 $(MLX): | $(MLX_DIR)
 	make -C $(MLX_DIR)
 
 %.o: %.c
-	$(CC) $(CFLAGS) -I./ -I$(GNL_DIR) -I$(LIBFT_DIR) -I$(PRINTF_DIR) -I$(MLX_DIR) -c $< -o $@
+	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 clean:
 	make clean -C $(LIBFT_DIR)
@@ -63,6 +71,7 @@ fclean: clean
 	make fclean -C $(LIBFT_DIR)
 	make fclean -C $(PRINTF_DIR)
 	rm -f $(NAME)
+	rm -rf $(MLX_DIR)
 
 re: fclean all
 
