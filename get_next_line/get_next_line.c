@@ -6,7 +6,7 @@
 /*   By: mcebi <mcebi@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/11 16:01:05 by mcebi             #+#    #+#             */
-/*   Updated: 2025/08/20 13:58:57 by mcebi            ###   ########.fr       */
+/*   Updated: 2025/12/16 18:09:47 by mcebi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,8 @@ static char	*ft_line_save(char **str)
 		i++;
 	if ((*str)[i] == '\n')
 		i++;
-	line = ft_substr(*str, 0, i);
-	res = ft_substr(*str, i, ft_strlen(*str + i));
+	line = gnl_substr(*str, 0, i);
+	res = gnl_substr(*str, i, ft_strlen_gnl(*str + i));
 	free (*str);
 	*str = res;
 	return (line);
@@ -40,13 +40,13 @@ static char	*ft_read_line(int fd, char *str, int read_bytes)
 	string = malloc(BUFFER_SIZE + 1);
 	if (!string)
 		return (free(str), NULL);
-	while (read_bytes != 0 && !ft_strchr(str, '\n'))
+	while (read_bytes != 0 && !gnl_strchr(str, '\n'))
 	{
 		read_bytes = read(fd, string, BUFFER_SIZE);
 		if (read_bytes == -1)
 			return (free (string), free (str), NULL);
 		string[read_bytes] = '\0';
-		temp = ft_strjoin(str, string);
+		temp = gnl_strjoin(str, string);
 		if (!temp)
 			return (free(string), NULL);
 		free (str);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init_game.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: melis <melis@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mcebi <mcebi@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/10 03:08:30 by mcebi             #+#    #+#             */
-/*   Updated: 2025/12/18 01:35:46 by melis            ###   ########.fr       */
+/*   Updated: 2025/12/18 11:39:35 by mcebi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,14 +37,15 @@ static void	*init_and_check_screen(int map_w, int map_h, int size)
 	return (mlx);
 }
 
-static int init_window(t_game *game)
+static int	init_window(t_game *game)
 {
-	int win_width;
-	int win_height;
+	int	win_width;
+	int	win_height;
 
 	win_width = game->map->width * TILE_SIZE;
 	win_height = game->map->height * TILE_SIZE;
-	game->mlx = init_and_check_screen(game->map->width, game->map->height, TILE_SIZE);
+	game->mlx = init_and_check_screen(game->map->width, game->map->height,
+			TILE_SIZE);
 	if (!game->mlx)
 		return (ft_printf("Error: MLX initialization failed.\n"), 0);
 	game->win = mlx_new_window(game->mlx, win_width, win_height, "so_long");
@@ -56,7 +57,7 @@ static int init_window(t_game *game)
 	return (1);
 }
 
-static int init_content(t_game *game)
+static int	init_content(t_game *game)
 {
 	if (!load_textures(game))
 	{
@@ -70,14 +71,12 @@ static int init_content(t_game *game)
 	}
 	return (1);
 }
+
 int	init_game(t_game *game)
 {
-	int	win_width;
-	int	win_height;
-
-    if (!init_window(game))
-        return (0);
-    if (!init_content(game))
-        return (0);
-    return (1);
+	if (!init_window(game))
+		return (0);
+	if (!init_content(game))
+		return (0);
+	return (1);
 }

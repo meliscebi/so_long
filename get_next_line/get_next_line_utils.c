@@ -6,13 +6,13 @@
 /*   By: mcebi <mcebi@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/11 16:01:02 by mcebi             #+#    #+#             */
-/*   Updated: 2025/08/20 13:42:50 by mcebi            ###   ########.fr       */
+/*   Updated: 2025/12/16 18:09:33 by mcebi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-int	ft_strlen(char *str)
+int	ft_strlen_gnl(char *str)
 {
 	int	i;
 
@@ -26,15 +26,15 @@ int	ft_strlen(char *str)
 	return (i);
 }
 
-char	*ft_strjoin(char *str1, char *str2)
+char	*gnl_strjoin(char *str1, char *str2)
 {
 	char	*res;
 	int		str1_len;
 	int		str2_len;
 	int		i;
 
-	str1_len = ft_strlen(str1);
-	str2_len = ft_strlen(str2);
+	str1_len = ft_strlen_gnl(str1);
+	str2_len = ft_strlen_gnl(str2);
 	res = (char *) malloc((str1_len + str2_len + 1) * sizeof(char));
 	if (res == NULL)
 		return (NULL);
@@ -53,7 +53,7 @@ char	*ft_strjoin(char *str1, char *str2)
 	return (res);
 }
 
-char	*ft_strchr(char *str, int c)
+char	*gnl_strchr(char *str, int c)
 {
 	char	*s2;
 
@@ -71,17 +71,17 @@ char	*ft_strchr(char *str, int c)
 	return (NULL);
 }
 
-char	*ft_substr(char *s, int start, int len)
+char	*gnl_substr(char *s, int start, int len)
 {
 	char	*str;
 	int		i;
 
 	if (!s)
 		return (NULL);
-	if (start >= ft_strlen(s))
+	if (start >= ft_strlen_gnl(s))
 		return (NULL);
-	if (ft_strlen(s) - start < len)
-		len = ft_strlen(s) - start;
+	if (ft_strlen_gnl(s) - start < len)
+		len = ft_strlen_gnl(s) - start;
 	str = (char *)malloc((len + 1) * sizeof(char));
 	if (!str)
 		return (NULL);

@@ -6,7 +6,7 @@
 /*   By: mcebi <mcebi@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/02 21:15:48 by mcebi             #+#    #+#             */
-/*   Updated: 2025/12/16 16:41:38 by mcebi            ###   ########.fr       */
+/*   Updated: 2025/12/18 12:39:33 by mcebi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,6 +59,5 @@ int	main(int argc, char **argv)
 	mlx_hook(game.win, 2, 1L << 0, handle_key, &game);
 	mlx_hook(game.win, 17, 1L << 17, close_window, &game);
 	mlx_loop(game.mlx);
-	cleanup_game(&game);
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: mcebi <mcebi@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/11 17:02:12 by mcebi             #+#    #+#             */
-/*   Updated: 2025/08/20 14:06:02 by mcebi            ###   ########.fr       */
+/*   Updated: 2025/12/16 18:09:15 by mcebi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,9 @@
 # include <stdlib.h>
 
 char	*get_next_line(int fd);
-int		ft_strlen(char *str);
-char	*ft_strjoin(char *str1, char *str2);
-char	*ft_strchr(char *str, int c);
-char	*ft_substr(char *s, int start, int len);
+int		ft_strlen_gnl(char *str);
+char	*gnl_strjoin(char *str1, char *str2);
+char	*gnl_strchr(char *str, int c);
+char	*gnl_substr(char *s, int start, int len);
 
 #endif
